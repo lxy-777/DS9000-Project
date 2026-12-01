@@ -8,8 +8,7 @@ from sklearn.svm import LinearSVC
 from sklearn.metrics import confusion_matrix
 
 # Get the DS9000-Project folder
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 # Allow imports from other project folders
 sys.path.insert(0, str(PROJECT_ROOT))
 
