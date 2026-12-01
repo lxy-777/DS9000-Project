@@ -10,6 +10,14 @@ OUTPUT_DIR = Path(__file__).resolve().parent / "outputs"
 RANDOM_STATE = 9000
 N_SPLITS = 5
 
+# Run codes below to be able to use the cleaned data and TF-IDF settings:
+# from ds9000_project import load_clean_data, get_folds, get_all_fold_features
+# clean_df = load_clean_data()
+# folds = get_folds(clean_df)
+# fold_features = get_all_fold_features(clean_df, folds)
+
+# Data Preprocessing
+
 # Step 4: Clean data and prepare labels
 def clean_text(text):
     text = str(text).lower()
