@@ -45,3 +45,6 @@ Deceptive reviews appear to be associated with personal experiences and emotiona
 ### Limitations and future work
 
 Future work could further evaluate the model using a threshold of 0.4 on unseen data to determine whether the improvement in recall remains consistent. We could also remove stop words, hotel names, and location names, then compare the model performance and changes in the top 20 word coefficients. This could help us better understand which words are useful for deceptive review detection and reduce potential dataset bias.
+
+### AI Disclosure
+ChatGPT was used to assist with understanding Python and scikit-learn functions, explaining model parameters, debugging code, and improving the organization and formatting of the report. All code and experiments were designed, run and reviewed by the author.
