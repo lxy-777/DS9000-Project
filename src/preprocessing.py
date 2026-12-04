@@ -5,13 +5,16 @@ import pandas as pd
 from sklearn.model_selection import StratifiedGroupKFold
 from sklearn.feature_extraction.text import TfidfVectorizer
 
-DATA_PATH = Path(__file__).resolve().parent / "deceptive-opinion.csv"
-OUTPUT_DIR = Path(__file__).resolve().parent / "outputs"
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+DATA_PATH = PROJECT_ROOT / "data" / "deceptive-opinion.csv"
+OUTPUT_DIR = PROJECT_ROOT / "data" / "outputs"
+
 RANDOM_STATE = 9000
 N_SPLITS = 5
 
 # Run codes below to be able to use the cleaned data and TF-IDF settings:
-# from ds9000_project import load_clean_data, get_folds, get_all_fold_features
+# from src.preprocessing import load_clean_data, get_folds, get_all_fold_features
 # clean_df = load_clean_data()
 # folds = get_folds(clean_df)
 # fold_features = get_all_fold_features(clean_df, folds)
@@ -150,7 +153,7 @@ def run_eda(df):
 
 
 def save_outputs(clean_df, folds):
-    OUTPUT_DIR.mkdir(exist_ok=True)
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     groups = clean_df["hotel"]
     y = clean_df["label"]
     # Check hotel leakage

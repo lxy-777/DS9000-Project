@@ -9,14 +9,12 @@ from sklearn.metrics import confusion_matrix
 
 # Get the DS9000-Project folder
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+
 # Allow imports from other project folders
 sys.path.insert(0, str(PROJECT_ROOT))
 
-# Add Carissa's code folder to Python's import path
-sys.path.insert(0, str(PROJECT_ROOT / "code"))
-
 # Import Carissa's preprocessing functions
-from ds9000_project_update import (
+from src.preprocessing import (
     load_clean_data,
     get_folds,
     get_fold_features

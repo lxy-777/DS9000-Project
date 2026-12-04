@@ -8,13 +8,15 @@ from sklearn.linear_model import LogisticRegression
 # The following code is used to import all functions packed by other group members
 # Get project root
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
-sys.path.insert(0, str(PROJECT_ROOT / "code"))
+sys.path.insert(0, str(PROJECT_ROOT))
 sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
 # Import shared functions
-from ds9000_project_update import load_clean_data
-from ds9000_project_update import get_folds
-from ds9000_project_update import get_fold_features
+from src.preprocessing import (
+    load_clean_data,
+    get_folds,
+    get_fold_features
+)
 from evaluation_toolkit.evaluation_toolkit import *
 
 # Load cleaned data
@@ -166,7 +168,14 @@ for fold, (train_idx, val_idx) in enumerate(folds, start=1):
 
 lr_predictions = pd.concat(prediction_results, ignore_index=True)
 
-lr_predictions.to_csv("lr_predictions.csv", index=False)
+
+OUTPUT_DIR = PROJECT_ROOT / "evaluation"
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+lr_predictions.to_csv(
+    OUTPUT_DIR / "lr_tuned_predictions.csv",
+    index=False
+)
 
 # Model evaluation plots
 plot_roc_curve(lr_predictions)

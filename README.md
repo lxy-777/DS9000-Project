@@ -17,22 +17,33 @@ The file lives in `data/deceptive-opinion.csv` with columns deceptive, hotel, po
 
 ## Repo layout
 
-- `src/ds9000_project.py` and `code/ds9000_project_update.py`: dataset loading and preprocessing, plus an importable version of the preprocessing functions.
-- `model/Hotel_Deceptive_reviews MLP.ipynb`: the MLP notebook.
-- `src/evaluation_toolkit/`: shared helpers for scoring prediction files (ROC curves, heatmaps), plus a small test file showing the expected prediction format.
-- `evaluation/`: the final comparison of all three models. `evaluation.py` reruns the whole thing end to end and writes the prediction CSVs, the metrics tables, the charts and RESULTS.md with the numbers filled in.
+- `src/preprocessing.py`: shared dataset loading, preprocessing, hotel-grouped cross-validation, and TF-IDF feature extraction.
+- `src/evaluation_toolkit/`: shared helpers for scoring predictions and generating plots (ROC curves, heatmaps).
+- `model/LR/LR.py`: Logistic Regression implementation and additional experiments.
+- `model/MLP/MLP.py`: MLP implementation.
+- `model/SVM/SVM.py` and `model/SVM/SVM_tuned.py`: Linear SVM implementation and hyperparameter tuning.
+- `evaluation/`: the final comparison of all three models. **`evaluation/evaluation.py` is the main reproducibility script.** It reruns the whole thing end to end and writes the prediction CSVs, the metrics tables, the charts and RESULTS.md with the numbers filled in.
+- `evaluation/audit_numbers.py`: verifies the saved predictions and evaluation metrics.
+- `evaluation/mlp_learning_curves.py` and `evaluation/tuning.py`: generate additional learning-curve and hyperparameter-tuning results.
 
 Prediction files use one row per test review with columns model, fold, polarity, y_true, y_pred, y_score, so any model's output can be dropped into the toolkit or the evaluation script.
 
 ## Running it
 
-You need Python with pandas, numpy, scikit-learn and matplotlib.
+You need Python with the dependencies listed in `requirements.txt`.
 
-```
+```bash
+python -m pip install -r requirements.txt
 python evaluation/evaluation.py
 ```
 
 That retrains all three models on the five folds and regenerates everything in the evaluation folder.
+
+To verify the saved results:
+
+```bash
+python evaluation/audit_numbers.py
+```
 
 ## Headline results
 

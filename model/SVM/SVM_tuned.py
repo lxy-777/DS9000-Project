@@ -13,10 +13,9 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 
 # Allow imports from other project folders
 sys.path.insert(0, str(PROJECT_ROOT))
-sys.path.insert(0, str(PROJECT_ROOT / "code"))
 
 # Carissa's preprocessing functions
-from ds9000_project_update import (
+from src.preprocessing import (
     load_clean_data,
     get_folds,
     get_fold_features
